@@ -21,7 +21,7 @@ import sys
 import subprocess
 import shlex
 import shutil
-import imp
+import importlib
 import time
 import collections
 import fnmatch
@@ -39,8 +39,9 @@ _FASTBOOT = "out/host/linux-x86/bin/fastboot"
 
 def load_device_mapping(path):
     try:
-        mod = imp.load_module("device_mapping", open(path, "U"), path,
-                              (".py", "U", imp.PY_SOURCE))
+        spec = importlib.util.spec_from_file_location("device_mapping", path)
+        module = importlib.util.module_from_spec(spec)
+        mod = spec.loader.exec_module(module)
     except ImportError:
         print("Device mapping not found")
         return None

@@ -130,6 +130,7 @@ $(BUILT_RELEASE_TARGET_FILES_PACKAGE):$(BUILT_TARGET_FILES_PACKAGE) sign_target_
 	--extra_apks             $(BUILT_APKS)=device/intel/build/testkeys/cts-release-test/apex \
 	--extra_apex_payload_key $(BUILT_APEXS)=device/intel/build/testkeys/cts-release-test/apex.pem \
 	--extra_apks             Bluetooth.apk=device/intel/build/testkeys/cts-release-test/bluetooth \
+	--extra_apks             NfcNciApex.apk=device/intel/build/testkeys/cts-release-test/nfc \
 	$(BUILT_TARGET_FILES_PACKAGE) $@
 
 ifeq ($(SUPER_IMG_IN_FLASHZIP),true)

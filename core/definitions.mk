@@ -49,7 +49,7 @@ endif
 otatools: $(INTEL_OTATOOLS)
 
 # FIXME: may be unsafe to omit -no-sse
-TARGET_IAFW_GLOBAL_CFLAGS := -ggdb -O3 -fstack-protector-strong \
+TARGET_IAFW_GLOBAL_CFLAGS := -ggdb -O3 -fno-stack-protector \
 	-fno-strict-aliasing -fpic \
 	-fshort-wchar -mno-red-zone \
 	-mno-mmx -fno-builtin \
